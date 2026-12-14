@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7-Gigantes Raffle | Year-End Party 2026</title>
+<style>
+:root{--cyan:#39ff88;--pink:#ff3b4f;--purple:#a5162a;--bg:#080d0a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 8%,#123c28 0,transparent 36%),radial-gradient(circle at 90% 80%,#4a101b 0,transparent 36%),var(--bg);color:#f7f7ff;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent)}
+header{text-align:center;padding:30px 14px 12px;position:relative} .kicker{letter-spacing:5px;color:var(--cyan);font-size:11px;font-weight:bold;text-shadow:0 0 12px var(--cyan)}
+h1{font-size:clamp(29px,5.5vw,58px);line-height:1.08;margin:12px 0 8px;text-transform:uppercase;background:linear-gradient(90deg,var(--cyan),#fff,var(--pink));background-clip:text;color:transparent;filter:drop-shadow(0 0 16px #39ff8855)}
+.subtitle{color:#aeb5d8;margin:0;letter-spacing:2px;font-size:13px}.layout{width:min(1250px,95vw);margin:24px auto 45px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.panel{background:#10142acc;border:1px solid #ffffff20;border-radius:20px;padding:21px;box-shadow:0 0 30px #39ff8812,inset 0 0 25px #ffffff05;backdrop-filter:blur(12px)}.panel h2{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin:0 0 14px}
+.wheel-area{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0 18px}.wheel-wrap{position:relative;width:min( min(72vw,620px),100%);aspect-ratio:1;filter:drop-shadow(0 0 20px #39ff8830)}
+#wheel{width:100%;height:100%;display:block;border-radius:50%;transition:transform 6s cubic-bezier(.12,.78,.12,1);filter:drop-shadow(0 0 9px #ff3b4f66)}
+.pointer{position:absolute;z-index:2;left:50%;top:-13px;transform:translateX(-50%);width:0;height:0;border-left:19px solid transparent;border-right:19px solid transparent;border-top:42px solid #fff;filter:drop-shadow(0 0 9px var(--cyan))}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:17%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#b9ffd4 25%,#183b29 70%);border:5px solid #fff;box-shadow:0 0 0 5px #39ff8888,0 0 25px var(--cyan);display:grid;place-items:center;color:#10152b;font-size:clamp(9px,1.5vw,15px);font-weight:1000;letter-spacing:1px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}button{border:0;border-radius:10px;padding:13px 18px;font-weight:900;letter-spacing:.5px;cursor:pointer;transition:.2s}button:hover{transform:translateY(-2px);filter:brightness(1.15)}button:disabled{opacity:.5;cursor:not-allowed;transform:none}.primary{color:#07101d;background:linear-gradient(100deg,var(--cyan),#ff7580);box-shadow:0 0 20px #39ff8855}.secondary{color:#fff;background:#203b2a;border:1px solid #58735f}.danger{color:#ffb4b9;background:#3d1820;border:1px solid #a63e4e}
+#status{min-height:22px;text-align:center;color:#aab5dc;font-size:13px;margin-top:15px}.side-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.count{font-size:11px;color:#aab5dc;background:#26392c;padding:6px 9px;border-radius:30px;white-space:nowrap}textarea{width:100%;height:230px;resize:vertical;background:#080c1c;border:1px solid #395844;border-radius:12px;color:#fff;padding:13px;font:14px/1.65 Arial;outline:none}textarea:focus{border-color:var(--cyan);box-shadow:0 0 16px #39ff8830}.hint{font-size:11px;color:#929bbd;line-height:1.5;margin:8px 0 13px}#winners{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:380px;overflow:auto}#winners li{padding:10px 11px;border-radius:10px;background:#172b20;border:1px solid #3b5942;display:flex;gap:10px;align-items:center;animation:slide .35s ease}#winners .num{color:var(--pink);font-weight:bold;font-size:12px}#winners .winner-name{font-weight:bold;overflow-wrap:anywhere}.empty{color:#8ba18f;font-size:13px;padding:18px 4px;text-align:center}
+.overlay{position:fixed;inset:0;z-index:10;background:#03040bdc;display:none;align-items:center;justify-content:center;padding:20px}.overlay.show{display:flex;animation:fade .25s}.winner-card{width:min(520px,95vw);position:relative;text-align:center;padding:32px 22px 28px;border-radius:24px;background:linear-gradient(145deg,#123b28,#42121b);border:2px solid var(--cyan);box-shadow:0 0 20px var(--cyan),0 0 65px #ff35c877;animation:pop .55s cubic-bezier(.2,1.5,.5,1)}.winner-card:before{content:"";position:absolute;inset:9px;border:1px solid #ff3b4f88;border-radius:17px;pointer-events:none}.trophy{font-size:72px;filter:drop-shadow(0 0 16px #ffd84d);animation:bob 1.2s infinite alternate}.winner-label{color:var(--cyan);letter-spacing:5px;font-size:13px;font-weight:bold;margin:10px 0}#winnerName{font-size:clamp(28px,7vw,48px);font-weight:900;overflow-wrap:anywhere;margin:12px 0 20px;text-shadow:0 0 14px var(--pink),0 0 30px #39ff8888}.close{position:relative;z-index:2;background:linear-gradient(90deg,var(--pink),var(--purple));color:white;min-width:130px}.confetti{position:fixed;top:-20px;width:8px;height:14px;z-index:20;pointer-events:none;animation:fall 2.8s linear forwards}footer{text-align:center;color:#596486;font-size:11px;padding:0 10px 24px}
+@keyframes pop{from{transform:scale(.45) rotate(-5deg);opacity:0}to{transform:scale(1);opacity:1}}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes bob{to{transform:translateY(-9px) rotate(5deg)}}@keyframes slide{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+/* Extra event-night polish */
+header{padding-top:38px}
+header:after{content:"";display:block;width:min(520px,70vw);height:2px;margin:22px auto 0;background:linear-gradient(90deg,transparent,#39ff88,#fff,#ff3b4f,transparent);box-shadow:0 0 18px #39ff8877}
+.kicker{display:inline-block;padding:8px 16px;border:1px solid #39ff8866;border-radius:30px;background:#0d291b;box-shadow:0 0 18px #39ff8822}
+h1{letter-spacing:2px;text-shadow:0 0 22px #39ff8844}
+.subtitle{display:inline-block;padding:8px 16px;border-radius:30px;border:1px solid #ff3b4f66;background:#301016;color:#ffe8e8}
+.panel{position:relative;overflow:hidden;border:1px solid #39ff8844;box-shadow:0 0 28px #39ff8814,inset 0 0 25px #ff3b4f08}
+.panel:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,#39ff88,#ff3b4f,#39ff88)}
+.panel h2{color:#8dffb2;text-shadow:0 0 10px #39ff8844}
+.wheel-wrap{filter:drop-shadow(0 0 22px #39ff8844) drop-shadow(0 0 16px #ff3b4f33)}
+#wheel{border:8px solid #122719;box-shadow:0 0 0 3px #39ff88,0 0 0 8px #ff3b4f66,0 0 34px #39ff8877}
+.pointer{border-top-color:#ff3b4f;filter:drop-shadow(0 0 8px #ff3b4f)}
+.hub{background:radial-gradient(circle at 35% 30%,#fff,#b9ffd4 25%,#183b29 70%);color:#0b1b10;box-shadow:0 0 0 5px #39ff8888,0 0 0 10px #ff3b4f55,0 0 30px #39ff88}
+.primary{background:linear-gradient(100deg,#39ff88,#b5ffc9);box-shadow:0 0 20px #39ff8855;color:#071b0e}
+.secondary{background:#203b2a;border-color:#39ff8866}
+.danger{background:#3d1820;border-color:#ff3b4f88;color:#ffd4d8}
+#winners li{background:linear-gradient(100deg,#172b20,#25151a);border-color:#39ff8844}
+#winners .num{color:#ff6875}
+textarea{border-color:#395844}
+textarea:focus{border-color:#39ff88;box-shadow:0 0 16px #39ff8830}
+.winner-card{background:radial-gradient(circle at 50% 0%,#1c6038,#123b28 48%,#42121b);border-color:#39ff88;box-shadow:0 0 22px #39ff88,0 0 65px #ff3b4f99}
+.winner-card:before{border-color:#ff3b4f}
+.winner-label{color:#8dffb2}
+#winnerName{text-shadow:0 0 14px #ff3b4f,0 0 30px #39ff8888}
+.close{background:linear-gradient(90deg,#168a45,#c51f35);color:white}
+
+@media(max-width:800px){.layout{grid-template-columns:1fr}.wheel-wrap{width:min(84vw,560px)}.side{order:2}#winners{max-height:260px}}
+</style></head>
+<body>
+<header><div class="kicker">✦ CELEBRATE • WIN • MAKE MEMORIES ✦</div><h1>7-GIGANTES RAFFLE</h1><p class="subtitle">YEAR-END PARTY 2026</p></header>
+<main class="layout">
+<section class="panel"><h2>✧ Spin the wheel</h2><div class="wheel-area"><div class="wheel-wrap"><div class="pointer"></div><canvas id="wheel" width="900" height="900"></canvas><div class="hub">SPIN!</div></div><div class="controls"><button class="primary" id="spinBtn">🎡 SPIN THE ROULETTE</button><button class="secondary" id="soundBtn">♫ SOUND: ON</button><button class="danger" id="resetBtn">RESET RAFFLE</button></div><div id="status">45 contestants loaded. Who will be the lucky winner?</div></div></section>
+<aside class="panel"><div class="side-top"><h2>🏆 Winners</h2><span class="count" id="winnerCount">0 WINNERS</span></div><ol id="winners"><div class="empty">No winners yet.<br>Good luck, 7-Gigantes!</div></ol><div style="height:20px"></div><h2>✧ Contestants</h2><textarea id="names" spellcheck="false"></textarea><div class="hint">One name per line. You can edit the list before spinning. Each winner is automatically removed so they cannot win twice.</div>
+</aside>
+</main><footer>7-GIGANTES • YEAR-END PARTY 2026 • LET THE GOOD TIMES ROLL</footer>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true"><div class="winner-card"><div class="trophy">🏆</div><div class="winner-label">✨ AND THE WINNER IS ✨</div><div id="winnerName">Winner Name</div><button class="close" id="closeBtn">AWESOME!</button></div></div>
+<script>
+const initialNames=`Prande\nFrias\nConvocar\nOga\nAdriano\nVila\nPerez\nNazaret\nVicente\nMantis\nFernando\nLopez\nBorja\nAsusula\nTecson\nJarito\nGarcia\nLimpia\nTinampay\nEntereso\nLegaye\nDonaire\nBauso\nPelecia\nOuano\nAlamo\nPaglicawan\nHubilla\nLugod\nMarigondon\nPagal\nMoralida\nThaliyha\nCaluma\nCabacang\nBertuldo\nFabula\nNarvas\nMendioro\nPalaganas\nLeproso\nAclan\nPamolarco\nSumayo\nTapales`;
+const canvas=document.getElementById('wheel'),ctx=canvas.getContext('2d'),namesBox=document.getElementById('names'),spinBtn=document.getElementById('spinBtn'),statusEl=document.getElementById('status'),winnersEl=document.getElementById('winners'),winnerCount=document.getElementById('winnerCount'),overlay=document.getElementById('overlay'),winnerName=document.getElementById('winnerName'),soundBtn=document.getElementById('soundBtn');
+let winners=[],soundOn=true,spinning=false,rotation=0,audioCtx=null;
+function playWinnerTrack(){if(soundOn)fanfare();}
+namesBox.value=initialNames;
+function getEntries(){return namesBox.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)}
+function drawWheel(){const entries=getEntries(),n=entries.length;ctx.clearRect(0,0,900,900);if(!n){ctx.fillStyle='#172b20';ctx.beginPath();ctx.arc(450,450,420,0,Math.PI*2);ctx.fill();ctx.fillStyle='white';ctx.font='bold 34px Arial';ctx.textAlign='center';ctx.fillText('ADD NAMES TO PLAY',450,460);return}
+const colors=['#147a3d','#c51f35','#39a85a','#e33445','#0e5b32','#a5162a','#56c878','#7d1425'];const slice=Math.PI*2/n;
+for(let i=0;i<n;i++){const start=-Math.PI/2+i*slice,end=start+slice;ctx.beginPath();ctx.moveTo(450,450);ctx.arc(450,450,420,start,end);ctx.closePath();ctx.fillStyle=colors[i%colors.length];ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();
+ctx.save();ctx.translate(450,450);ctx.rotate(start+slice/2);ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.shadowColor='#000';ctx.shadowBlur=5;const fontSize=n>40?11:n>30?13:n>20?16:21;ctx.font=`bold ${fontSize}px Arial`;const label=entries[i];ctx.fillText(label,398,0);ctx.restore();}
+ctx.beginPath();ctx.arc(450,450,420,0,Math.PI*2);ctx.strokeStyle='#f2fff5';ctx.lineWidth=13;ctx.stroke();ctx.beginPath();ctx.arc(450,450,400,0,Math.PI*2);ctx.strokeStyle='#39ff88';ctx.lineWidth=4;ctx.stroke();}
+function renderWinners(){winnersEl.innerHTML='';if(!winners.length)winnersEl.innerHTML='<div class="empty">No winners yet.<br>Good luck, 7-Gigantes!</div>';else winners.forEach((name,i)=>{const li=document.createElement('li');li.innerHTML='<span class="num">#'+(i+1)+'</span><span class="winner-name"></span>';li.querySelector('.winner-name').textContent=name;winnersEl.appendChild(li)});winnerCount.textContent=winners.length+' WINNER'+(winners.length===1?'':'S')}
+function audio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
+function tone(freq,duration,type='sine',volume=.06,delay=0){if(!soundOn)return;try{const c=audio(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(freq,c.currentTime+delay);g.gain.setValueAtTime(.0001,c.currentTime+delay);g.gain.exponentialRampToValueAtTime(volume,c.currentTime+delay+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+delay+duration);o.connect(g);g.connect(c.destination);o.start(c.currentTime+delay);o.stop(c.currentTime+delay+duration+.03)}catch(e){}}
+function tick(){tone(380+Math.random()*520,.045,'square',.025)}
+// Original celebratory winner tune: a short synth melody with chords and bass.
+function fanfare(){
+ if(!soundOn)return;
+ const melody=[784,988,1175,988,1047,1318,1568,1318,1175,1318,1568,1760,1568,1318,1568,2093];
+ const beat=.24;
+ melody.forEach((f,i)=>tone(f,.28,'triangle',.075,i*beat));
+ const chords=[[392,494,587],[349,440,523],[330,415,494],[392,494,587]];
+ chords.forEach((ch,i)=>ch.forEach(f=>tone(f,.78,'sine',.022,i*.96)));
+ [98,98,87,82,98,110,123,98].forEach((f,i)=>tone(f,.42,'sine',.045,i*.48));
+}
+function confetti(){const colors=['#00f5ff','#ff35c8','#ffcc66','#a5162a','#ff7580'];for(let i=0;i<95;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=colors[i%colors.length];p.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),3800)}}
+function spin(){if(spinning)return;const entries=getEntries();if(!entries.length){statusEl.textContent='No names left! Add more contestants to continue.';return}spinning=true;spinBtn.disabled=true;audio();const chosen=Math.floor(Math.random()*entries.length),slice=2*Math.PI/entries.length;const center=-Math.PI/2+(chosen+.5)*slice;const targetMod=(((-Math.PI/2-center)%(2*Math.PI))+2*Math.PI)%(2*Math.PI);const currentMod=((rotation%(2*Math.PI))+2*Math.PI)%(2*Math.PI);const extra=(targetMod-currentMod+2*Math.PI)%(2*Math.PI);const finalRotation=rotation+Math.PI*2*8+extra;const start=rotation,delta=finalRotation-start,duration=6500,startTime=performance.now();let lastTick=-1;
+function animate(now){const t=Math.min(1,(now-startTime)/duration),ease=1-Math.pow(1-t,4);rotation=start+delta*ease;canvas.style.transform=`rotate(${rotation}rad)`;const tickStep=Math.floor(ease*delta/(2*Math.PI)*entries.length);if(tickStep!==lastTick){tick();lastTick=tickStep}if(t<1){requestAnimationFrame(animate)}else{rotation=finalRotation;const winner=entries[chosen];winners.push(winner);const remaining=entries.filter((_,i)=>i!==chosen);namesBox.value=remaining.join('\n');drawWheel();canvas.style.transform=`rotate(${rotation}rad)`;renderWinners();winnerName.textContent=winner;overlay.classList.add('show');confetti();playWinnerTrack();statusEl.textContent=winner+' is the lucky winner!';spinning=false;spinBtn.disabled=false}}
+requestAnimationFrame(animate)}
+spinBtn.addEventListener('click',spin);namesBox.addEventListener('input',()=>{if(!spinning){rotation=0;canvas.style.transition='none';canvas.style.transform='rotate(0rad)';drawWheel();statusEl.textContent=getEntries().length+' contestants ready.'}});
+document.getElementById('closeBtn').addEventListener('click',()=>overlay.classList.remove('show'));overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.classList.remove('show')});
+soundBtn.addEventListener('click',()=>{soundOn=!soundOn;soundBtn.textContent='♫ SOUND: '+(soundOn?'ON':'OFF');if(soundOn){audio();}});
+document.getElementById('resetBtn').addEventListener('click',()=>{if(spinning)return;winners=[];namesBox.value=initialNames;rotation=0;canvas.style.transition='none';canvas.style.transform='rotate(0rad)';drawWheel();renderWinners();overlay.classList.remove('show');statusEl.textContent='Raffle reset. All 45 contestants are back on the wheel.'});
+drawWheel();renderWinners();
+</script></body></html>
